@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+  <defs>
+    <radialGradient id="g" cx="42%" cy="38%" r="80%">
+      <stop offset="0%" stop-color="#23211c"/>
+      <stop offset="100%" stop-color="#15140f"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1100" fill="url(#g)"/>
+  <text x="50%" y="50%" fill="#cfc9bd" font-family="Georgia, serif" font-size="62" letter-spacing="2" text-anchor="middle" dominant-baseline="middle" opacity="0.55">Slab Dining I</text>
+  <text x="50%" y="1072" fill="#9a958a" font-family="Georgia, serif" font-size="27" letter-spacing="3" text-anchor="middle" opacity="0.4">ARBORÉ HOUSE — view 1</text>
+</svg>

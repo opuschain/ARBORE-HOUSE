@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --charcoal: #1a1a18;
+  --bone: #f5f0e8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--charcoal);
+    color: var(--bone);
+    font-feature-settings: 'kern';
+  }
+
+  ::selection {
+    background-color: #34332e;
+    color: #f5f0e8;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  /* Quiet, text-based action buttons — equal weight, subtle border. */
+  .btn-quiet {
+    @apply inline-flex items-center justify-center border border-bone/30 px-7 py-3
+      font-sans text-sm tracking-[0.12em] uppercase text-bone/90
+      transition-opacity duration-250 hover:opacity-85;
+  }
+
+  .field-label {
+    @apply block font-sans text-xs uppercase tracking-[0.16em] text-bone/60 mb-2;
+  }
+
+  .field-input {
+    @apply w-full bg-transparent border border-line px-4 py-3 font-sans text-body
+      text-bone placeholder:text-bone/30 focus:border-bone/50 focus:outline-none
+      transition-colors duration-250;
+  }
+
+  .prose-bone p {
+    @apply font-sans text-body text-bone/80 mb-6;
+  }
+}
+
+/* Native fade for route content. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade-in 280ms ease-out both;
+}
