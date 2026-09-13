@@ -1,7 +1,16 @@
 import { Resend } from 'resend';
 
-const BONE = '#f5f0e8';
-const CHARCOAL = '#1a1a18';
+import { brand } from '@/lib/brand';
+
+const BONE = brand.colors.bone;
+const CHARCOAL = brand.colors.charcoal;
+// These two don't have exact equivalents in the brand palette (they're the
+// Tailwind config's hairline-border and muted-text shades) — named here
+// rather than left as unlabelled magic hex since email HTML can't reach
+// Tailwind's config.
+const LINE = '#34332e';
+const BONE_DIM = '#9a958a';
+const BONE_MUTED = '#cfc9bd';
 
 function getResend(): Resend | null {
   const key = process.env.RESEND_API_KEY;
@@ -13,14 +22,14 @@ function wrap(title: string, bodyHtml: string): string {
   return `<!doctype html><html><body style="margin:0;background:${CHARCOAL};padding:40px 0;font-family:Helvetica,Arial,sans-serif;color:${BONE}">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
     <table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%">
-      <tr><td style="padding:0 32px 28px;border-bottom:1px solid #34332e">
+      <tr><td style="padding:0 32px 28px;border-bottom:1px solid ${LINE}">
         <span style="font-family:Georgia,serif;font-size:20px;letter-spacing:3px;color:${BONE}">ARBORÉ&nbsp;HOUSE</span>
       </td></tr>
       <tr><td style="padding:32px">
         <h1 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 20px;color:${BONE}">${title}</h1>
         ${bodyHtml}
       </td></tr>
-      <tr><td style="padding:24px 32px;border-top:1px solid #34332e;color:#9a958a;font-size:12px">
+      <tr><td style="padding:24px 32px;border-top:1px solid ${LINE};color:${BONE_DIM};font-size:12px">
         Arboré House — Fleurieu Peninsula, South Australia
       </td></tr>
     </table>
@@ -29,7 +38,7 @@ function wrap(title: string, bodyHtml: string): string {
 }
 
 const p = (text: string) =>
-  `<p style="font-size:15px;line-height:1.6;color:#cfc9bd;margin:0 0 16px">${text}</p>`;
+  `<p style="font-size:15px;line-height:1.6;color:${BONE_MUTED};margin:0 0 16px">${text}</p>`;
 
 type ContactPayload = {
   name: string;
@@ -74,7 +83,7 @@ export async function sendContactEmails(data: ContactPayload) {
     html: wrap(
       'Thank you',
       p('Your message has reached the studio. I&rsquo;ll be in touch shortly.') +
-        p(`<span style="color:#9a958a">Your message:</span><br>${data.message.replace(/\n/g, '<br>')}`)
+        p(`<span style="color:${BONE_DIM}">Your message:</span><br>${data.message.replace(/\n/g, '<br>')}`)
     ),
   });
 }

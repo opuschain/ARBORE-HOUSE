@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Inter } from 'next/font/google';
 
-import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from '@/lib/seo';
+import { brandMetadata } from '@/lib/brand-metadata';
 
 import './globals.css';
 
@@ -18,26 +18,7 @@ const sans = Inter({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl()),
-  title: {
-    default: `${SITE_NAME} — Sculptural Redgum Furniture`,
-    template: `%s — ${SITE_NAME}`,
-  },
-  description: SITE_DESCRIPTION,
-  openGraph: {
-    type: 'website',
-    siteName: SITE_NAME,
-    locale: 'en_AU',
-    title: SITE_NAME,
-    description: SITE_DESCRIPTION,
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: SITE_NAME,
-    description: SITE_DESCRIPTION,
-  },
-};
+export const metadata: Metadata = brandMetadata;
 
 export default function RootLayout({
   children,

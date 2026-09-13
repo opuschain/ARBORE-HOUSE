@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { Logo } from './Logo';
+
 const INSTAGRAM_URL = 'https://instagram.com/arborehouse';
 const EMAIL = 'studio@arborehouse.com.au';
 
@@ -9,9 +11,9 @@ export function Footer() {
       <div className="mx-auto flex max-w-content flex-col gap-6 px-6 py-12 md:flex-row md:items-center md:justify-between md:px-10">
         <Link
           href="/"
-          className="font-serif text-lg tracking-[0.18em] text-bone/90 transition-opacity duration-250 hover:opacity-85"
+          className="text-bone/90 transition-opacity duration-250 hover:opacity-85"
         >
-          ARBORÉ&nbsp;HOUSE
+          <Logo variant="wordmark" className="h-4 w-auto" />
         </Link>
         <div className="flex flex-col gap-2 font-sans text-sm text-bone/60 md:flex-row md:items-center md:gap-8">
           <a

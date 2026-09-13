@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 32" fill="currentColor">
+  <style>
+    text { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; letter-spacing: 0.14em; }
+  </style>
+  <text x="0" y="25" font-size="26">ARBORÉ</text>
+  <text x="196" y="25" font-size="26">HOUSE</text>
+</svg>

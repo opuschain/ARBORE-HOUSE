@@ -5,6 +5,11 @@
 :root {
   --charcoal: #1a1a18;
   --bone: #f5f0e8;
+  /* Brand accent + secondary tones (see src/lib/brand.ts). */
+  --timber: #8B6944;
+  --ash: #3a3835;
+  --fog: #c8c0b4;
+  --ink: #0d0d0c;
 }
 
 @layer base {
@@ -21,8 +26,13 @@
   }
 
   ::selection {
-    background-color: #34332e;
-    color: #f5f0e8;
+    background-color: var(--timber);
+    color: var(--bone);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--timber);
+    outline-offset: 3px;
   }
 
   h1,
@@ -40,6 +50,11 @@
     @apply inline-flex items-center justify-center border border-bone/30 px-7 py-3
       font-sans text-sm tracking-[0.12em] uppercase text-bone/90
       transition-opacity duration-250 hover:opacity-85;
+  }
+
+  /* Brand-package alias for .btn-quiet — same primitive, brand-doc naming. */
+  .btn-brand {
+    @apply btn-quiet;
   }
 
   .field-label {

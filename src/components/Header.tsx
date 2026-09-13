@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { Logo } from './Logo';
+
 const NAV = [
   { href: '/works', label: 'Works' },
   { href: '/studio', label: 'Studio' },
@@ -14,9 +16,9 @@ export function Header() {
         <div className="mx-auto flex max-w-content items-center justify-between px-6 py-6 md:px-10">
           <Link
             href="/"
-            className="font-serif text-xl tracking-[0.18em] text-bone transition-opacity duration-250 hover:opacity-85 md:text-2xl"
+            className="text-bone transition-opacity duration-250 hover:opacity-85"
           >
-            ARBORÉ&nbsp;HOUSE
+            <Logo variant="wordmark" className="h-5 w-auto md:h-6" />
           </Link>
           <nav aria-label="Primary">
             <ul className="flex items-center gap-6 font-sans text-xs uppercase tracking-[0.16em] text-bone/80 md:gap-9 md:text-sm">
